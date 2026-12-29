@@ -15,15 +15,9 @@
   }
   html.p-compl  { --bg:#F56200; --ink:#FFFFFF; --muted:rgba(255,255,255,0.65); --rule:rgba(255,255,255,0.22); --surface:#E05800; --accent:#0D46E7; }
   html.p-analog { --bg:#F5007A; --ink:#FFFFFF; --muted:rgba(255,255,255,0.65); --rule:rgba(255,255,255,0.22); --surface:#D4006A; --accent:#F57A00; }
-  html.p-xmas   { --bg:#FFFFFF; --ink:#991818; --muted:rgba(153,24,24,0.55); --rule:rgba(153,24,24,0.18); --surface:#FDF3F3; --accent:#166534; --mind:#991818; }
-  .xmas-cane { position: fixed; pointer-events: none; z-index: 1; font-size: 2rem; opacity: 0; user-select: none; transition: opacity 0.6s ease; }
-  html.p-xmas .xmas-cane { opacity: 0.18; animation: cane-sway 4s ease-in-out infinite; }
-  @keyframes cane-sway { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
   html.p-compl .nav-contact  { background: #0D46E7; color: #fff !important; }
   html.p-analog .nav-contact { background: #F57A00; color: #fff !important; }
-  html.p-xmas   .nav-contact { background: #166534; color: #fff !important; }
-  html.p-compl .mind-tag, html.p-analog .mind-tag, html.p-xmas .mind-tag { background: rgba(255,255,255,0.18); color: var(--ink); }
-  html.p-xmas .cs-bleed { background: #166534; }
+  html.p-compl .mind-tag, html.p-analog .mind-tag { background: rgba(255,255,255,0.18); color: var(--ink); }
 
   html, body {
     background: var(--bg); color: var(--ink);
@@ -211,7 +205,6 @@
   }
   html.p-compl .cs-bleed { background: var(--accent); }
   html.p-analog .cs-bleed { background: var(--accent); }
-  html.p-xmas .cs-bleed { background: #166534; }
 
   .cs-bleed .cs-section-label { color: rgba(255,255,255,0.6); }
   .cs-bleed h2 { color: #fff; margin-bottom: 12px; }
@@ -543,7 +536,7 @@
   }, { passive: true });
 
   // Palette (persist from other pages)
-  const palettes = ['p-compl', 'p-analog', 'p-xmas'];
+  const palettes = ['p-compl', 'p-analog'];
   const saved = localStorage.getItem('palette');
   if (saved && palettes.includes(saved)) {
     document.documentElement.classList.add(saved);
@@ -596,11 +589,6 @@
     });
   }, { threshold: 0.5 });
   countEls.forEach(el => countObs.observe(el));
-  // Candy canes
-  (function() {
-    const positions = [{ top:'15%',left:'2%',delay:'0s'},{top:'60%',left:'1%',delay:'1.3s'},{top:'85%',left:'3%',delay:'0.7s'},{top:'25%',right:'2%',delay:'0.4s'},{top:'65%',right:'1%',delay:'2s'},{top:'88%',right:'3%',delay:'1.1s'}];
-    positions.forEach((pos,i)=>{const el=document.createElement('span');el.className='xmas-cane';el.textContent='🍬';el.setAttribute('aria-hidden','true');Object.assign(el.style,pos);el.style.animationDelay=pos.delay;el.style.animationDuration=(3.5+i*0.4)+'s';document.body.appendChild(el);});
-  })();
 </script>
 </body>
 </html>
